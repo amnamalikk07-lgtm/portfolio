@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Amna Malik — Portfolio</title>
+
+  <!-- Google Font (system fallback present) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="nav-left">
+      <div class="logo">AMNA MALIK</div>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ANIMATED BACKDROP -->
+  <div class="animated-bg" aria-hidden="true"></div>
+
+  <!-- MAIN CONTENT / SECTIONS -->
+  <main>
+
+    <!-- HOME / HERO -->
+    <section id="home" class="section hero reveal">
+      <div class="hero-left">
+        <img class="profile" src="grl.jpg" alt="Amna Malik profile photo">
+      </div>
+
+      <div class="hero-right">
+        <h1>Hello, I’m <span class="name">AMNA MALIK</span>.</h1>
+        <h2 class="role">A BSCS student at Kinnaird College — building modern web experiences.</h2>
+
+        <div class="cta">
+          <a href="#skills" class="btn primary">My Skills</a>
+          <a href="#contact" class="btn ghost">Contact Me</a>
+        </div>
+
+        <p class="hero-quote">“Passionate about technology, creativity and learning every day.”</p>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section about reveal">
+      <div class="about-grid">
+        <div class="about-image">
+          <img src="laptop.jpeg" alt="Amna portrait">
+        </div>
+
+        <div class="about-text">
+          <h2>About Me</h2>
+          <p>I am <strong>Amna Malik</strong>, currently pursuing <strong>BSCS</strong> at <strong>Kinnaird College</strong>.
+             I enjoy building clean, responsive websites and solving problems with code. I am learning full-stack fundamentals,
+             practise algorithmic problem solving, and experiment with UI/UX design to make interfaces look friendly and modern.</p>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="num">10+</div>
+              <div class="label">Practice Projects</div>
+            </div>
+            <div class="stat">
+              <div class="num">4</div>
+              <div class="label">Languages learned</div>
+            </div>
+            <div class="stat">
+              <div class="num">100+</div>
+              <div class="label">Hours coding</div>
+            </div>
+            <div class="stat">
+              <div class="num">—</div>
+              <div class="label">More to come</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section skills reveal">
+      <h2>Skills</h2>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>HTML & CSS</h3>
+          <div class="bar"><span style="width:55%"></span></div>
+          <p>Responsive layout, semantic markup, Flexbox & Grid.</p>
+        </div>
+
+        <div class="skill-card">
+          <h3>JavaScript</h3>
+          <div class="bar"><span style="width:70%"></span></div>
+          <p>DOM, ES6+, basic async, small projects.</p>
+        </div>
+
+        <div class="skill-card">
+          <h3>Python & C++</h3>
+          <div class="bar"><span style="width:78%"></span></div>
+          <p>Data structures, algorithms, basic OOP.</p>
+        </div>
+
+        <div class="skill-card">
+          <h3>Databases</h3>
+          <div class="bar"><span style="width:65%"></span></div>
+          <p>SQL fundamentals, basic DB design.</p>
+        </div>
+
+        <div class="skill-card">
+          <h3>Git</h3>
+          <div class="bar"><span style="width:70%"></span></div>
+          <p>Version control, GitHub workflow.</p>
+        </div>
+
+        
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="Contact Me " class="section contact reveal">
+      <h2>Contact Me</h2>
+
+      <div class="contact-wrap">
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent (demo)');">
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Your Email" required>
+          <textarea placeholder="Your Message" rows="5" required></textarea>
+          <button class="btn primary" type="submit">Send Message</button>
+        </form>
+
+        <div class="contact-info">
+          <h3>Get in touch</h3>
+          <p><strong>Email:</strong> amnamalikk09@gmail.com</p>
+          <p><strong>Education:</strong> BSCS — Kinnaird College</p>
+          <p><strong>Location:</strong> Lahore, Pakistan</p>
+          <div class="socials">
+            <a href="#" aria-label="Instagram">Instagram</a>
+            
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>© <span id="year"></span> AMNA MALIK • BSCS • Kinnaird College</p>
+    </footer>
+  </main>
+
+  <!-- JS: smooth nav + reveal on scroll -->
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // smooth scroll for nav links
+    document.querySelectorAll('.nav-links a').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    // reveal on intersection (slide-in)
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+        }
+      });
+    }, {threshold: 0.12});
+    reveals.forEach(r=>observer.observe(r));
+  </script>
+</body>
+</html>
